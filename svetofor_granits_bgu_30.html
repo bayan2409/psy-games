@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0A264A"><title>Светофор границ</title>
+<style>
+@font-face{font-family:'AA Stetica';src:local('AA Stetica Regular'),local('AA Stetica');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'AA Stetica';src:local('AA Stetica Medium');font-style:normal;font-weight:500 600;font-display:swap}
+@font-face{font-family:'AA Stetica';src:local('AA Stetica Bold');font-style:normal;font-weight:700 900;font-display:swap}
+:root{color-scheme:dark;--bg:#0A264A;--blue:#3498DB;--green:#26AC95;--yellow:#E3C373;--red:#D78686;--ink:#FFFFFF;--dark:#19202B;--muted:#D1DFEE;--line:#52708E;--panel:#102F54}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:'AA Stetica',Arial,sans-serif;line-height:1.5;display:flex;align-items:center;justify-content:center;padding:clamp(14px,3vw,40px)}button{font:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button:focus-visible{outline:3px solid white;outline-offset:4px}button:disabled{cursor:default}.app{width:min(100%,960px);margin:auto}.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;color:var(--muted);font-size:12px;font-weight:500;letter-spacing:.04em}.brand{display:flex;align-items:center;gap:12px}.brand-mark{font-size:24px;font-weight:700;color:#fff;letter-spacing:-.04em;border-right:1px solid var(--line);padding-right:12px;line-height:1.15}.topline>span{white-space:nowrap}.panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,42px);box-shadow:0 18px 45px #05162b55;overflow:hidden}.panel:before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--green)}.view[hidden],.feedback[hidden]{display:none!important}.view.enter{animation:enter .3s ease both}@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}h1,h2,p{margin:0}h1{font-weight:700;font-size:clamp(38px,7vw,76px);letter-spacing:-.045em;line-height:1.04;margin:15px 0 18px}h2{font-size:clamp(24px,4vw,38px);font-weight:700;line-height:1.2;letter-spacing:-.025em}.subtitle{font-size:clamp(17px,2.6vw,22px);color:var(--muted);max-width:520px}.eyebrow{color:#80DDCD;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}.hero{display:grid;grid-template-columns:1fr 144px;align-items:center;gap:30px}.signal{width:114px;padding:16px;background:var(--bg);border:1px solid #7A99B5;border-radius:26px;display:grid;gap:13px;justify-items:center;justify-self:center;box-shadow:0 8px 22px #05162b55}.signal span{width:65px;height:65px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:var(--dark);font-size:27px;font-weight:700}.signal span:nth-child(1){--c:var(--green)}.signal span:nth-child(2){--c:var(--yellow)}.signal span:nth-child(3){--c:var(--red)}.instruction{margin:30px 0 14px;padding-top:20px;border-top:1px solid var(--line);font-size:18px;font-weight:500}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:25px}.chip{border:1px solid var(--line);border-radius:8px;padding:7px 12px;color:var(--muted);font-size:13px}.primary{display:flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:14px 22px;border-radius:12px;background:var(--blue);color:var(--dark);font-weight:700;transition:transform .15s,background .15s,box-shadow .15s}.primary:hover{background:#74BDEB;transform:translateY(-2px);box-shadow:0 5px 15px #05162b44}.primary:active{transform:translateY(1px)}#startBtn,#restartBtn{background:var(--green)}#startBtn:hover,#restartBtn:hover{background:#65CEBA}.wide{width:100%}.fine{color:var(--muted);font-size:13px;margin-top:16px}.hud{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;margin-bottom:14px}.stat{border:1px solid var(--line);border-radius:12px;padding:10px 16px;background:var(--bg);min-width:100px}.stat small{display:block;font-size:12px;color:var(--muted);font-weight:500}.stat strong{font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}.timer strong{color:#80DDCD}.timer.urgent strong{color:#F2ABAB}.steps{display:flex;gap:6px;margin-top:9px}.steps span{width:clamp(14px,4vw,40px);height:5px;background:#52708E;border-radius:99px}.steps span.current{background:var(--blue)}.steps span.correct{background:var(--green)}.steps span.incorrect{background:var(--red)}.bar{height:7px;background:#0A264A;border:1px solid #52708E;border-radius:99px;overflow:hidden;margin-bottom:24px}.bar-fill{height:100%;width:100%;transform-origin:left;transform:scaleX(1);background:var(--green);border-radius:99px}.scenario{border:1px solid #52708E;border-radius:14px;background:var(--bg);padding:clamp(18px,3vw,30px);margin-bottom:18px;min-height:145px;display:flex;flex-direction:column;justify-content:center;gap:9px}.scenario .tag{font-size:12px;font-weight:500;color:#80DDCD;letter-spacing:.07em;text-transform:uppercase}.scenario h2{font-size:clamp(23px,3.8vw,34px)}.choose-label{color:var(--muted);font-size:15px;margin-bottom:12px}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.choice{position:relative;isolation:isolate;overflow:hidden;min-height:104px;border:2px solid var(--c);border-radius:14px;background:var(--c);color:var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 10px;font-weight:700;line-height:1.2;font-size:clamp(15px,2vw,19px);transition:transform .18s,filter .18s,opacity .18s,box-shadow .18s}.choice[data-choice=green]{--c:var(--green)}.choice[data-choice=yellow]{--c:var(--yellow)}.choice[data-choice=red]{--c:var(--red)}.choice .dot{width:27px;height:27px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:16px}.choice:not(:disabled):hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 6px 18px #05162b55}.choice:not(:disabled):active{transform:scale(.98)}.choice.dim{opacity:.42}.choice.solution{box-shadow:0 0 0 3px #fff}.choice.wrong{border-style:dashed;background:var(--bg);color:var(--c)}.choice.pop{animation:pop .45s ease}.choice.pop:after{content:'';position:absolute;inset:0;background:#fff;pointer-events:none;animation:flash .48s ease both;z-index:1}@keyframes flash{0%{opacity:.55}100%{opacity:0}}@keyframes pop{0%,100%{transform:scale(1)}40%{transform:scale(1.035) translateY(-4px)}}.feedback{margin-top:20px;padding:18px 20px;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;animation:enter .25s ease both}.feedback.good{border-left-color:var(--green)}.feedback.bad{border-left-color:var(--red)}.feedback h3{margin:0 0 6px;font-size:21px;font-weight:700}.feedback .correct-label{font-weight:700;color:var(--ink);margin-bottom:7px}.feedback p{color:var(--muted);font-size:16px}.feedback .primary{margin-top:16px}.particle-layer{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}.particle{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--pc);animation:burst .65s ease-out both}@keyframes burst{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.15)}}.result-title{text-align:center;margin:8px 0 10px}.result-top{text-align:center}.result-ring{width:156px;height:156px;margin:20px auto;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--green) var(--score),#52708E 0);position:relative}.result-ring:before{content:'';position:absolute;inset:9px;background:var(--panel);border-radius:50%}.result-ring strong{position:relative;font-size:44px;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.result-message{color:var(--muted);max-width:580px;margin:0 auto 23px;text-align:center}.review{display:grid;gap:7px;margin-bottom:22px}.review-row{display:flex;align-items:center;gap:10px;padding:10px 13px;background:var(--bg);border:1px solid var(--line);border-radius:9px;font-size:14px}.review-row .mark{font-size:18px;font-weight:700;flex:none}.review-row .mark.ok{color:#80DDCD}.review-row .mark.no{color:#F2ABAB}.review-row .answer{margin-left:auto;text-align:right;white-space:nowrap;color:var(--muted);font-size:12px}.bottomline{text-align:center;color:var(--muted);font-size:12px;margin-top:20px;letter-spacing:.02em}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:580px){body{align-items:flex-start;padding:14px}.panel{border-radius:16px;padding:19px}.hero{grid-template-columns:minmax(0,1fr) 68px;gap:8px}.signal{width:65px;border-radius:16px;padding:9px;gap:8px}.signal span{width:40px;height:40px;font-size:20px}.topline{font-size:10px;gap:6px;margin-bottom:14px}.brand{gap:8px}.brand-mark{font-size:20px;padding-right:8px}.hud{gap:7px}.stat{padding:8px 9px;min-width:65px}.stat strong{font-size:20px}.steps{gap:4px}.steps span{width:16px}.choices{grid-template-columns:1fr;gap:9px}.choice{min-height:60px;flex-direction:row;justify-content:flex-start;gap:12px;padding:10px 15px;font-size:17px;text-align:left}.choice .dot{flex:none}.scenario{min-height:114px;margin-bottom:14px}.bar{margin-bottom:16px}.feedback{padding:14px;margin-top:15px}.feedback p{font-size:15px}.review-row{flex-wrap:wrap}.review-row .answer{margin-left:26px;flex-basis:100%;text-align:left}.bottomline{font-size:11px}.instruction{margin-top:24px}.subtitle{font-size:16px}}@media(max-width:360px){.hero{grid-template-columns:1fr 52px}.signal{width:52px;padding:7px}.signal span{width:32px;height:32px;font-size:17px}h1{font-size:32px}.topline>span{display:none}.stat{min-width:57px;padding:6px}.eyebrow{font-size:10px}.steps span{width:12px}.panel{padding:15px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}.particle-layer{display:none}}
+
+/* Оригинальный логотип: только пропорциональное масштабирование. */
+.bottomline{display:flex;justify-content:center;align-items:center;min-height:32px;margin-top:20px;padding:0}.logo{display:block;height:30px;width:auto;max-width:100%;object-fit:contain}.logo[hidden]{display:none!important}
+</style>
+</head>
+<body><main class="app"><div class="topline"><div class="brand"><span>Психолого-педагогический класс</span></div><span>Интерактивный практикум</span></div>
+<section class="panel view" id="startView" aria-labelledby="title"><div class="hero"><div><div class="eyebrow">Педагогическая практика</div><h1 id="title">Светофор<br>границ</h1><p class="subtitle">Как педагог защищает своё личное пространство</p></div><div class="signal" aria-hidden="true"><span>✓</span><span>?</span><span>!</span></div></div><p class="instruction">Выбери, нарушены ли границы в ситуации</p><div class="chips"><span class="chip">5 случайных ситуаций из 30</span><span class="chip">10 секунд на ответ</span><span class="chip">1 балл за совпадение с ключом</span></div><button class="primary wide" id="startBtn">Начать игру <span aria-hidden="true">→</span></button><p class="fine">Каждая партия — новая случайная подборка. После каждого ответа — пояснение без ограничения времени. Обсуждай не только ответ, но и обстоятельства ситуации.</p></section>
+<section class="panel view" id="gameView" hidden aria-labelledby="question"><div class="hud"><div><div class="eyebrow" id="progressText">Ситуация 1 из 5</div><div class="steps" id="steps" aria-hidden="true"></div></div><div class="stat timer" id="timerBox"><small>Осталось</small><strong id="timerText">10 с</strong></div><div class="stat"><small>Очки</small><strong id="scoreText" aria-live="polite">0 / 5</strong></div></div><div class="bar" aria-hidden="true"><div class="bar-fill" id="timerBar"></div></div><div class="scenario"><span class="tag" id="topic"></span><h2 id="question" tabindex="-1"></h2></div><p class="choose-label">Выбери, нарушены ли границы в ситуации</p><div class="choices" id="choices"><button class="choice" data-choice="green"><span class="dot" aria-hidden="true">✓</span><span>Границы не нарушены</span></button><button class="choice" data-choice="yellow"><span class="dot" aria-hidden="true">?</span><span>Спорно</span></button><button class="choice" data-choice="red"><span class="dot" aria-hidden="true">!</span><span>Границы нарушены</span></button></div><div id="feedback" class="feedback" hidden><div aria-live="polite" aria-atomic="true"><h3 id="feedbackTitle"></h3><div class="correct-label" id="correctLabel"></div><p id="explanation"></p></div><button class="primary wide" id="nextBtn">Следующая ситуация <span aria-hidden="true">→</span></button></div></section>
+<section class="panel view" id="resultView" hidden aria-labelledby="resultTitle"><div class="result-top"><div class="eyebrow">Игра завершена</div><div class="result-ring" id="resultRing" aria-hidden="true"><strong id="ringScore"></strong></div><h2 class="result-title" id="resultTitle" tabindex="-1"></h2><p class="result-message" id="resultMessage"></p></div><div class="review" id="review"></div><button class="primary wide" id="restartBtn">Играть снова <span aria-hidden="true">↻</span></button><p class="fine">Главное: границы помогают сохранять уважение, безопасность и профессиональную дистанцию. Обстоятельства и договорённости имеют значение. При повторе некоторые ситуации могут встретиться снова.</p></section><footer class="bottomline"><img src="logo.png" alt="Логотип БГУ" class="logo"></footer></main><div class="particle-layer" id="particles" aria-hidden="true"></div>
+<script>
+'use strict';
+// Если пользователь ещё не положил logo.png рядом с HTML, не показываем сломанную картинку.
+const logo=document.querySelector('.logo');
+logo.addEventListener('error',()=>{logo.hidden=true});
+if(logo.complete && logo.naturalWidth===0)logo.hidden=true;
+// Банк: 10 зелёных, 10 жёлтых, 10 красных.
+const bank=[
+  {
+    "id": 1,
+    "correct": "red",
+    "topic": "Личная жизнь",
+    "text": "Ученик спрашивает учителя: «А вы с кем живёте?» После отказа он продолжает расспрашивать.",
+    "short": "Вопрос о личной жизни",
+    "explanation": "Личная жизнь педагога — это его личная граница, и учитель имеет право не отвечать на такие вопросы. Это не отдаляет от учеников, а делает границы понятными."
+  },
+  {
+    "id": 2,
+    "correct": "red",
+    "topic": "Личное время",
+    "text": "Родитель пишет учителю в мессенджере в 22:00 по обычному учебному вопросу и требует ответа сразу.",
+    "short": "Сообщение в 22:00",
+    "explanation": "Личное время педагога заслуживает уважения: обычные вопросы можно обсудить в согласованные часы. Экстренная ситуация или заранее установленный режим связи могут быть исключением."
+  },
+  {
+    "id": 3,
+    "correct": "yellow",
+    "topic": "Отношения с коллегами",
+    "text": "Коллега просит подменить урок в свой выходной.",
+    "short": "Просьба о подмене",
+    "explanation": "Просьба сама по себе не нарушает границы, если педагог свободен согласиться или отказаться. Важны договорённость и условия подмены."
+  },
+  {
+    "id": 4,
+    "correct": "yellow",
+    "topic": "Цифровое общение",
+    "text": "Ученик пытается добавить учителя в соцсети.",
+    "short": "Запрос в соцсетях",
+    "explanation": "Всё зависит от правил школы, назначения аккаунта и согласия педагога. Для общения с учениками предпочтительны официальные учебные каналы."
+  },
+  {
+    "id": 5,
+    "correct": "red",
+    "topic": "Рабочие отношения",
+    "text": "Директор просит сделать работу, не входящую в обязанности, и требует согласия без обсуждения условий.",
+    "short": "Работа вне обязанностей",
+    "explanation": "Давление при поручении несогласованной дополнительной работы нарушает профессиональные границы. Дополнительные обязанности следует обсуждать с учётом действующих правил и условий труда."
+  },
+  {
+    "id": 6,
+    "correct": "green",
+    "topic": "Общение с учениками",
+    "text": "Ученик после урока просит объяснить непонятную тему. Учитель предлагает время для консультации.",
+    "short": "Учебная консультация",
+    "explanation": "Просьба относится к учебному процессу, а время помощи согласовано. Педагог может поддержать ученика, сохраняя свои границы."
+  },
+  {
+    "id": 7,
+    "correct": "green",
+    "topic": "Общение с родителями",
+    "text": "Родитель заранее записывается на встречу с классным руководителем, чтобы обсудить успеваемость своего ребёнка.",
+    "short": "Запись на встречу",
+    "explanation": "Родитель использует согласованный формат общения и уважает рабочее время педагога. Обсуждение касается его собственного ребёнка."
+  },
+  {
+    "id": 8,
+    "correct": "green",
+    "topic": "Отношения с коллегами",
+    "text": "Коллега просит поделиться разработкой урока и спокойно принимает отказ.",
+    "short": "Обмен материалами",
+    "explanation": "Обмен опытом полезен, если он доброволен. Уважение к отказу сохраняет профессиональные границы."
+  },
+  {
+    "id": 9,
+    "correct": "green",
+    "topic": "Цифровое общение",
+    "text": "Ученик отправляет домашнее задание в официальный учебный чат в установленное время.",
+    "short": "Учебный чат",
+    "explanation": "Использование согласованного канала и времени связи помогает отделять учебное общение от личного."
+  },
+  {
+    "id": 10,
+    "correct": "green",
+    "topic": "Рабочие отношения",
+    "text": "Администрация заранее обсуждает с педагогом расписание школьного мероприятия в рамках его обязанностей.",
+    "short": "Согласование расписания",
+    "explanation": "Задача относится к работе, а организационные условия обсуждаются заранее. Это уважительный способ взаимодействия."
+  },
+  {
+    "id": 11,
+    "correct": "green",
+    "topic": "Личное пространство",
+    "text": "Ученик стучит в дверь кабинета и ждёт разрешения войти.",
+    "short": "Вход в кабинет",
+    "explanation": "Ученик учитывает право другого человека на пространство и возможность подготовиться к разговору."
+  },
+  {
+    "id": 12,
+    "correct": "green",
+    "topic": "Эмоциональная поддержка",
+    "text": "Ученик расстроен и просит поговорить. Учитель предлагает спокойную беседу в подходящее время и при необходимости помощь психолога.",
+    "short": "Поддержка ученика",
+    "explanation": "Педагог проявляет участие, не беря на себя роль, которая выходит за рамки его компетенции. Это поддержка с сохранением профессиональной дистанции."
+  },
+  {
+    "id": 13,
+    "correct": "green",
+    "topic": "Информация и конфиденциальность",
+    "text": "Родитель спрашивает об оценках своего ребёнка через согласованный личный канал, а не в общем чате.",
+    "short": "Личный разговор об оценках",
+    "explanation": "Такой формат помогает защитить сведения об ученике от посторонних. Учитель может обсуждать информацию с уполномоченным родителем."
+  },
+  {
+    "id": 14,
+    "correct": "green",
+    "topic": "Личное время",
+    "text": "Коллега отправляет рабочее сообщение в согласованные часы и предлагает обсудить его завтра.",
+    "short": "Рабочая переписка",
+    "explanation": "Коллега уважает время другого человека и не требует немедленной реакции."
+  },
+  {
+    "id": 15,
+    "correct": "green",
+    "topic": "Личные вещи",
+    "text": "Ученик просит одолжить ручку и возвращает её после урока.",
+    "short": "Просьба одолжить ручку",
+    "explanation": "Согласие владельца и своевременный возврат вещи показывают уважение к материальным границам."
+  },
+  {
+    "id": 16,
+    "correct": "yellow",
+    "topic": "Общение с учениками",
+    "text": "Ученик интересуется, чем учитель любит заниматься в свободное время.",
+    "short": "Вопрос об увлечениях",
+    "explanation": "Нейтральный личный вопрос может быть уместен, если учитель готов ответить. Важно не настаивать и уважать отказ."
+  },
+  {
+    "id": 17,
+    "correct": "yellow",
+    "topic": "Личное время",
+    "text": "Родитель отправляет сообщение в выходной, но пишет, что ответ можно дать в понедельник.",
+    "short": "Сообщение в выходной",
+    "explanation": "Асинхронное сообщение не обязательно нарушает личное время. Оценка зависит от согласованного режима связи и правил школы."
+  },
+  {
+    "id": 18,
+    "correct": "yellow",
+    "topic": "Отношения с коллегами",
+    "text": "Коллега предлагает вместе подготовить материалы к мероприятию после занятий.",
+    "short": "Совместная подготовка",
+    "explanation": "Совместная работа может быть удобной для обоих, если условия и время согласованы. Важно, чтобы участие не навязывалось."
+  },
+  {
+    "id": 19,
+    "correct": "red",
+    "topic": "Цифровое общение",
+    "text": "Родитель требует пароль от личного аккаунта учителя, чтобы проверить его переписку.",
+    "short": "Требование пароля",
+    "explanation": "Личный аккаунт и переписка не подлежат такому контролю со стороны родителя. Педагог вправе отказаться и обсуждать учебные вопросы через официальный канал."
+  },
+  {
+    "id": 20,
+    "correct": "yellow",
+    "topic": "Рабочие отношения",
+    "text": "Администрация предлагает учителю вести дополнительный кружок. Условия ещё не обсудили.",
+    "short": "Предложение вести кружок",
+    "explanation": "Предложение может стать нормальной договорённостью, если обсуждены нагрузка, условия и согласие педагога. Без этих сведений оценка неоднозначна."
+  },
+  {
+    "id": 21,
+    "correct": "yellow",
+    "topic": "Личное пространство",
+    "text": "Ученик после победы на конкурсе хочет обнять учителя.",
+    "short": "Объятие после конкурса",
+    "explanation": "Значение имеют согласие, возраст, контекст и правила школы. Педагог может предложить другой способ поздравления, сохраняя комфортную дистанцию."
+  },
+  {
+    "id": 22,
+    "correct": "yellow",
+    "topic": "Эмоциональная поддержка",
+    "text": "Коллега часто делится переживаниями после уроков и просит выслушать его.",
+    "short": "Разговор о переживаниях",
+    "explanation": "Взаимная поддержка уместна, если собеседник согласен и располагает временем. Регулярное общение без учёта его состояния может стать нагрузкой."
+  },
+  {
+    "id": 23,
+    "correct": "yellow",
+    "topic": "Информация и конфиденциальность",
+    "text": "Коллега просит переслать фотографию класса для школьного мероприятия.",
+    "short": "Передача фотографии класса",
+    "explanation": "Нужно проверить цель, право на распространение изображения и необходимые согласия. Допустимость зависит от обстоятельств и правил обработки данных."
+  },
+  {
+    "id": 24,
+    "correct": "yellow",
+    "topic": "Личные вещи",
+    "text": "Родитель предлагает учителю подарок после окончания учебного года.",
+    "short": "Подарок педагогу",
+    "explanation": "Значение имеют характер подарка, его стоимость, отсутствие ожидания особого отношения и действующие правила. При сомнении педагог вправе отказаться."
+  },
+  {
+    "id": 25,
+    "correct": "red",
+    "topic": "Личное пространство",
+    "text": "Ученик без разрешения открывает сумку учителя, чтобы найти маркер.",
+    "short": "Чужая сумка",
+    "explanation": "Личные вещи нельзя брать или осматривать без согласия владельца. Даже полезная цель не оправдывает нарушение границ."
+  },
+  {
+    "id": 26,
+    "correct": "red",
+    "topic": "Эмоциональные границы",
+    "text": "Родитель оскорбляет учителя в разговоре и требует продолжать обсуждение в таком тоне.",
+    "short": "Оскорбления в разговоре",
+    "explanation": "Рабочие вопросы не оправдывают унижение. Педагог вправе прекратить оскорбительный разговор и предложить уважительный формат общения."
+  },
+  {
+    "id": 27,
+    "correct": "red",
+    "topic": "Информация и конфиденциальность",
+    "text": "Коллега без разрешения публикует личный номер телефона педагога в открытой группе.",
+    "short": "Публикация номера телефона",
+    "explanation": "Распространение личных контактных данных без согласия и надлежащего основания нарушает информационные границы. Лучше использовать согласованные рабочие контакты."
+  },
+  {
+    "id": 28,
+    "correct": "red",
+    "topic": "Цифровое общение",
+    "text": "Ученик после отказа добавиться в личный аккаунт учителя продолжает отправлять запросы и требует его принять.",
+    "short": "Навязчивые запросы",
+    "explanation": "Повторное давление после ясного отказа нарушает цифровые и личные границы. Право отказаться от личного контакта нужно уважать."
+  },
+  {
+    "id": 29,
+    "correct": "red",
+    "topic": "Личные вещи",
+    "text": "Коллега без спроса забирает личный ноутбук учителя для проведения урока.",
+    "short": "Личный ноутбук",
+    "explanation": "Использование чужого имущества без согласия нарушает материальные границы и может создать риск для личных данных."
+  },
+  {
+    "id": 30,
+    "correct": "red",
+    "topic": "Рабочие отношения",
+    "text": "Администратор требует, чтобы педагог каждый вечер отвечал в рабочем чате, даже в свободное от работы время, без согласованного режима.",
+    "short": "Постоянная доступность",
+    "explanation": "Требование постоянной доступности без договорённости нарушает временные границы. Рабочий режим и исключения необходимо заранее определять."
+  }
+];
+let situations=[];
+function sample(){const pool=bank.slice();for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}return pool.slice(0,5);}
+const labels={green:'🟢 Границы не нарушены',yellow:'🟡 Спорно',red:'🔴 Границы нарушены'};const colors={green:'#26AC95',yellow:'#E3C373',red:'#D78686'};
+const $=id=>document.getElementById(id);const buttons=[...document.querySelectorAll('.choice')];const views=[$('startView'),$('gameView'),$('resultView')];const LIMIT=10000;let index=0,score=0,history=[],phase='start',deadline=0,frame=0;
+function view(id){views.forEach(v=>{v.hidden=v.id!==id;v.classList.remove('enter')});const target=$(id);void target.offsetWidth;target.classList.add('enter');window.scrollTo(0,0)}
+function stopTimer(){cancelAnimationFrame(frame);frame=0}
+function drawTimer(ms){const remaining=Math.max(0,ms);$('timerText').textContent=Math.ceil(remaining/1000)+' с';$('timerBar').style.transform='scaleX('+remaining/LIMIT+')';$('timerBox').classList.toggle('urgent',remaining<=3000);$('timerBar').classList.toggle('urgent',remaining<=3000)}
+function tick(){if(phase!=='question')return;const left=deadline-performance.now();drawTimer(left);if(left<=0){answer(null);return}frame=requestAnimationFrame(tick)}
+function drawSteps(){ $('steps').replaceChildren(...situations.map((_,i)=>{const el=document.createElement('span');if(history[i])el.className=history[i].ok?'correct':'incorrect';else if(i===index)el.className='current';return el}))}
+function showQuestion(){stopTimer();phase='question';const s=situations[index];$('progressText').textContent=`Ситуация ${index+1} из ${situations.length}`;$('scoreText').textContent=`${score} / ${situations.length}`;$('topic').textContent=s.topic;$('question').textContent=s.text;$('feedback').hidden=true;$('feedback').className='feedback';buttons.forEach(b=>{b.disabled=false;b.className='choice';b.removeAttribute('aria-pressed')});drawSteps();drawTimer(LIMIT);view('gameView');$('question').focus({preventScroll:true});deadline=performance.now()+LIMIT;frame=requestAnimationFrame(tick)}
+function start(){stopTimer();let fresh=sample();if(situations.length && fresh.every(q=>situations.some(old=>old.id===q.id))){const replacement=bank.filter(q=>!fresh.some(x=>x.id===q.id));fresh[4]=replacement[Math.floor(Math.random()*replacement.length)];}situations=fresh;index=0;score=0;history=[];$('particles').replaceChildren();showQuestion()}
+function burst(b,color){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=b.getBoundingClientRect();for(let i=0;i<20;i++){const p=document.createElement('i');p.className='particle';const a=i*Math.PI*2/20;const d=45+Math.random()*90;p.style.left=(r.left+r.width/2)+'px';p.style.top=(r.top+r.height/2)+'px';p.style.setProperty('--pc',i%3===0?'#fff':colors[color]);p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');$('particles').append(p);p.addEventListener('animationend',()=>p.remove(),{once:true})}}
+function answer(choice){if(phase!=='question')return;if(choice!==null && performance.now()>=deadline)choice=null;phase='feedback';stopTimer();drawTimer(deadline-performance.now());const s=situations[index];const ok=choice===s.correct;if(ok)score++;history.push({choice,ok});$('scoreText').textContent=`${score} / ${situations.length}`;drawSteps();buttons.forEach(b=>{b.disabled=true;const selected=b.dataset.choice===choice;b.setAttribute('aria-pressed',String(selected));if(b.dataset.choice===s.correct)b.classList.add('solution');else if(selected)b.classList.add('wrong');else b.classList.add('dim');if(selected){b.classList.add('pop');burst(b,choice)}});$('feedback').classList.add(ok?'good':'bad');$('feedbackTitle').textContent=choice===null?'Время вышло':ok?'Верно! +1 балл':'Не совпало с ключом';$('correctLabel').textContent='Ответ по ключу: '+labels[s.correct];$('explanation').textContent=s.explanation;$('nextBtn').textContent=index===situations.length-1?'Посмотреть результат →':'Следующая ситуация →';$('feedback').hidden=false;if(window.innerWidth<=580)$('feedback').scrollIntoView({block:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+function next(){if(phase!=='feedback')return;if(index===situations.length-1){showResult();return}index++;showQuestion()}
+function showResult(){stopTimer();phase='result';$('resultTitle').textContent=`Ты набрал ${score} из ${situations.length}`;$('ringScore').textContent=`${score}/${situations.length}`;$('resultRing').style.setProperty('--score',(score/situations.length*100)+'%');$('resultMessage').textContent=score===5?'Отлично! Ты распознал все ситуации по ключу игры. Теперь обсуди, какие обстоятельства могут изменить оценку.':score>=3?'Хороший результат. Разбери ситуации, где ответ не совпал с ключом, и подумай о роли договорённостей.':'Есть над чем подумать! Обрати внимание на различие между просьбой, давлением и правом педагога отказаться.';$('review').replaceChildren(...history.map((h,i)=>{const row=document.createElement('div');row.className='review-row';const mark=document.createElement('span');mark.className='mark '+(h.ok?'ok':'no');mark.textContent=h.ok?'✓':h.choice===null?'◷':'×';mark.setAttribute('aria-label',h.ok?'Верно':h.choice===null?'Время вышло':'Не совпало с ключом');const title=document.createElement('span');title.textContent=`${i+1}. ${situations[i].short}`;const correct=document.createElement('span');correct.className='answer';correct.textContent=labels[situations[i].correct];row.append(mark,title,correct);return row}));view('resultView');$('resultTitle').focus({preventScroll:true})}
+$('startBtn').addEventListener('click',start);$('restartBtn').addEventListener('click',start);$('nextBtn').addEventListener('click',next);buttons.forEach(b=>b.addEventListener('click',()=>answer(b.dataset.choice)));document.addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;if(phase==='question'&&['1','2','3'].includes(e.key)){e.preventDefault();answer(['green','yellow','red'][Number(e.key)-1])}});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&phase==='question'&&performance.now()>=deadline)answer(null)});
+</script></body></html>
